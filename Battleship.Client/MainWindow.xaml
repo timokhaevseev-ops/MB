@@ -1,0 +1,39 @@
+<Window x:Class="Battleship.Client.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Морской бой" Width="1000" Height="760" MinWidth="830" MinHeight="650"
+ Background="#F1F6F8" FontFamily="Segoe UI" Foreground="#17384A">
+ <ScrollViewer VerticalScrollBarVisibility="Auto">
+  <StackPanel Margin="24">
+   <TextBlock Text="Морской бой" FontSize="30" FontWeight="Bold"/>
+   <WrapPanel Margin="0,14,0,6" VerticalAlignment="Center">
+    <TextBlock Text="Сервер" VerticalAlignment="Center" Margin="0,0,6,0"/>
+    <TextBox x:Name="Address" Text="http://localhost:5078" Width="175" VerticalContentAlignment="Center" Margin="0,0,8,0"/>
+    <Button x:Name="Create" Content="Создать лобби" Click="Create_Click"/>
+    <TextBox x:Name="Code" Width="83" MaxLength="6" ToolTip="Код комнаты" VerticalContentAlignment="Center" Margin="8,0,8,0"/>
+    <Button x:Name="Join" Content="Войти по коду" Click="Join_Click"/>
+    <Button x:Name="Retry" Content="Переподключиться" Click="Retry_Click"/>
+    <Button x:Name="Leave" Content="Выйти" Click="Leave_Click"/>
+   </WrapPanel>
+   <TextBlock x:Name="Status" Margin="0,4" TextWrapping="Wrap" Foreground="#9C4709"/>
+   <Border Background="#17384A" Padding="14,10" CornerRadius="4" Margin="0,10">
+    <DockPanel><TextBlock x:Name="Clock" DockPanel.Dock="Right" Foreground="#BBEBED" FontSize="20"/>
+     <TextBlock x:Name="MatchStatus" Foreground="White" FontSize="18" TextWrapping="Wrap"/></DockPanel>
+   </Border>
+   <Grid><Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+    <StackPanel Margin="0,0,10,0"><TextBlock Text="Ваш флот" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,6"/>
+     <Viewbox Stretch="Uniform"><UniformGrid x:Name="HomeGrid" Rows="11" Columns="11"/></Viewbox></StackPanel>
+    <StackPanel Grid.Column="1" Margin="10,0,0,0"><TextBlock Text="Поле соперника" FontSize="21" FontWeight="SemiBold" Margin="0,0,0,6"/>
+     <Viewbox Stretch="Uniform"><UniformGrid x:Name="TargetGrid" Rows="11" Columns="11"/></Viewbox></StackPanel>
+   </Grid>
+   <TextBlock Text="■ корабль     • промах     × попадание     ✕ потоплен" Margin="0,10,0,4"/>
+   <TextBlock x:Name="Hint" TextWrapping="Wrap" Margin="0,3,0,8"/>
+   <WrapPanel x:Name="Setup">
+    <Button Content="Расставить автоматически" Click="Auto_Click"/>
+    <Button x:Name="Rotate" Click="Rotate_Click"/>
+    <Button x:Name="Undo" Content="Убрать последний" Click="Undo_Click"/>
+    <Button x:Name="Submit" Content="Подтвердить флот" Click="Submit_Click"/>
+   </WrapPanel>
+  </StackPanel>
+ </ScrollViewer>
+</Window>
